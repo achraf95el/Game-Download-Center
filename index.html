@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Download Center</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #111827;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(to right, #0f172a, #1e293b);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #cbd5e1;
+    }
+
+    .games-section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .game-card {
+      background: #1e293b;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.3s;
+      border: 1px solid #334155;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .game-content {
+      padding: 20px;
+    }
+
+    .game-content h2 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .game-content p {
+      color: #cbd5e1;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .install-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .install-btn:hover {
+      background: #0ea5e9;
+    }
+
+    .steam-section {
+      margin-top: 80px;
+      padding: 40px;
+      background: #111827;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .steam-section h2 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 20px;
+      background: #111827;
+      color: #94a3b8;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    .offer-btn {
+      display: block;
+      margin: 12px 0;
+      padding: 14px;
+      background: #38bdf8;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .complete-btn {
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: #22c55e;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Game Download Center</div>
+
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#steam">Steam Accounts</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Download Popular Games</h1>
+    <p>Choose your favorite game and unlock the download.</p>
+  </section>
+
+  <section class="games-section" id="games">
+    <div class="games-grid">
+
+      <!-- Fortnite -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop" alt="Fortnite">
+        <div class="game-content">
+          <h2>Fortnite</h2>
+          <p>Battle royale action game with online multiplayer battles.</p>
+          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/6826-fortnite.html')">Install Now</a>
+        </div>
+      </div>
+
+      <!-- Minecraft -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200&auto=format&fit=crop" alt="Minecraft">
+        <div class="game-content">
+          <h2>Minecraft</h2>
+          <p>Build, explore, and survive in an endless block world.</p>
+          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/7361-minecraft-mods.html')">Install Now</a>
+        </div>
+      </div>
+
+      <!-- Call of Duty Warzone -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="Warzone">
+        <div class="game-content">
+          <h2>Call of Duty: Warzone</h2>
+          <p>Fast-paced shooter with intense online combat gameplay.</p>
+          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/7181-call-of-duty-warzone-mobile.html')">Install Now</a>
+        </div>
+      </div>
+
+      <!-- Trivia Crack -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Trivia Crack">
+        <div class="game-content">
+          <h2>Trivia Crack</h2>
+          <p>Fun quiz game that tests your knowledge in many categories.</p>
+          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/2752-trivia-crack-mod.html')">Install Now</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="steam-section" id="steam">
+      <h2>Steam Accounts</h2>
+      <div class="games-grid" style="margin-top: 30px;">
+
+        <div class="game-card">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop" alt="Forza Horizon 6">
+          <div class="game-content">
+            <h2>Forza Horizon 6 Free Steam Account</h2>
+            <p>Unlock a free Steam account for Forza Horizon 6 after completing one offer.</p>
+            <a href="#" class="install-btn" onclick="openSteamOffers('https://codes.twzrds.ru/game/k2d6gXKw?lang=en')">Show Data</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Modal -->
+  <div class="modal" id="offerModal">
+    <div class="modal-content">
+      <h2>Complete One Offer</h2>
+      <p>Complete one of the offers below to unlock your game download.</p>
+
+      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 1</a>
+      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 2</a>
+      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 3</a>
+
+      <button class="complete-btn" onclick="unlockGame()">I Completed an Offer</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Game Download Center - All Rights Reserved
+  </footer>
+
+  <script>
+    let downloadLink = "";
+
+    function openOffers(link) {
+      downloadLink = link;
+      document.getElementById('offerModal').style.display = 'flex';
+    }
+
+    function unlockGame() {
+      if (downloadLink !== "") {
+        window.location.href = downloadLink;
+      }
+    }
+
+    function openSteamOffers(link) {
+      downloadLink = link;
+      document.getElementById('offerModal').style.display = 'flex';
+
+      const offerButtons = document.querySelectorAll('.offer-btn');
+      offerButtons.forEach(button => {
+        button.href = 'https://appsave.online/cl/i/6n91ne';
+      });
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('offerModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
