@@ -1,310 +1,470 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Download Center</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPA Games Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #1A1A2E;
+            --main-bg: #0F0F23;
+            --card-bg: #1E1E3A;
+            --purple-cta: #8B43B8;
+            --purple-light: #A450D2;
+            --text-color: #E0E0E0;
+            --heading-color: #FFFFFF;
+        }
 
-    body {
-      background: #0f172a;
-      color: white;
-    }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            direction: ltr;
+        }
 
-    header {
-      background: #111827;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #1e293b;
-    }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-    .logo {
-      font-size: 28px;
-      font-weight: bold;
-      color: #38bdf8;
-    }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
 
-    nav {
-      display: flex;
-      gap: 20px;
-    }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--heading-color);
+        }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 18px;
-      transition: 0.3s;
-    }
+        .search-box {
+            position: relative;
+        }
 
-    nav a:hover {
-      color: #38bdf8;
-    }
+        .search-box input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            width: 250px;
+            text-align: left;
+            padding-right: 50px;
+        }
 
-    .hero {
-      text-align: center;
-      padding: 60px 20px;
-      background: linear-gradient(to right, #0f172a, #1e293b);
-    }
+        .search-box::after {
+            content: '🔎';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+        }
 
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 15px;
-    }
+        /* Hero Banner with Background Image */
+        .hero-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.postimg.cc/C1KqDrFn/LXlAPV.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 15px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            min-height: 250px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
 
-    .hero p {
-      font-size: 20px;
-      color: #cbd5e1;
-    }
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            color: var(--heading-color);
+        }
 
-    .games-section {
-      padding: 50px 20px;
-      max-width: 1200px;
-      margin: auto;
-    }
+        .hero-content h1 {
+            font-size: 48px;
+            margin: 0 0 15px;
+            color: var(--heading-color);
+        }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px;
-    }
+        .hero-content p {
+            font-size: 22px;
+            color: var(--text-color);
+        }
 
-    .game-card {
-      background: #1e293b;
-      border-radius: 15px;
-      overflow: hidden;
-      transition: 0.3s;
-      border: 1px solid #334155;
-    }
+        /* Game Cards Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 20px;
+        }
 
-    .game-card:hover {
-      transform: translateY(-5px);
-    }
+        .section-header h2 {
+            font-size: 28px;
+            color: var(--heading-color);
+        }
 
-    .game-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
+        .view-all {
+            color: var(--purple-light);
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-    .game-content {
-      padding: 20px;
-    }
+        /* Game Cards */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
 
-    .game-content h2 {
-      margin-bottom: 10px;
-      font-size: 24px;
-    }
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding: 0 0 20px 0;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
 
-    .game-content p {
-      color: #cbd5e1;
-      margin-bottom: 15px;
-      line-height: 1.5;
-    }
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
 
-    .install-btn {
-      display: inline-block;
-      padding: 12px 20px;
-      background: #38bdf8;
-      color: black;
-      font-weight: bold;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: 0.3s;
-    }
+        .game-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--purple-cta);
+        }
 
-    .install-btn:hover {
-      background: #0ea5e9;
-    }
+        .game-info {
+            padding: 15px;
+        }
 
-    .steam-section {
-      margin-top: 80px;
-      padding: 40px;
-      background: #111827;
-      border-radius: 15px;
-      text-align: center;
-    }
+        .game-info h3 {
+            margin: 0 0 10px;
+            color: var(--heading-color);
+            font-size: 20px;
+        }
 
-    .steam-section h2 {
-      margin-bottom: 15px;
-      color: #38bdf8;
-    }
+        .game-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
 
-    footer {
-      margin-top: 60px;
-      text-align: center;
-      padding: 20px;
-      background: #111827;
-      color: #94a3b8;
-    }
+        .game-details .platforms,
+        .game-details .stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .game-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 999;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.8);
-      justify-content: center;
-      align-items: center;
-    }
+        /* Font Awesome Icons */
+        .game-details .icon {
+            font-size: 18px;
+        }
 
-    .modal-content {
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 15px;
-      text-align: center;
-      width: 90%;
-      max-width: 500px;
-    }
+        /* Colors for each icon */
+        .fa-android {
+            color: #3DDC84; /* Android green */
+        }
+        
+        .fa-apple {
+            color: #BDBDBD; /* A light gray for iOS */
+        }
 
-    .modal-content h2 {
-      margin-bottom: 15px;
-      color: #38bdf8;
-    }
+        .fa-star {
+            color: #FFD700; /* Gold color for rating star */
+        }
+        
+        .fa-database {
+            color: #5DADE2; /* Blue color for size icon */
+        }
 
-    .offer-btn {
-      display: block;
-      margin: 12px 0;
-      padding: 14px;
-      background: #38bdf8;
-      color: black;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
-    }
+        .cta-button {
+            display: inline-block;
+            background-image: linear-gradient(to right, #9C27B0, #6A059B);
+            color: var(--heading-color);
+            padding: 12px 40px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
 
-    .complete-btn {
-      margin-top: 15px;
-      padding: 12px 20px;
-      background: #22c55e;
-      border: none;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-  </style>
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features-section {
+            margin-top: 60px;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            text-align: center;
+            max-width: 250px;
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            color: var(--purple-cta);
+            margin-bottom: 15px;
+        }
+
+        /* --- Media Queries for Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .search-box input {
+                width: 100%;
+                text-align: center;
+                padding-right: 20px;
+            }
+
+            .search-box::after {
+                right: 20px;
+            }
+
+            .hero-banner {
+                padding: 30px;
+                min-height: 200px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .game-card img {
+                height: 150px;
+            }
+            
+            .features-grid {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <header>
+            <div class="logo">Games4You</div>
+            <div class="search-box">
+                <input type="text" placeholder="Search for games...">
+            </div>
+        </header>
 
-  <header>
-    <div class="logo">Game Download Center</div>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h1>Discover Endless Fun!</h1>
+                <p>The best exclusive offers for mobile games in one place.</p>
+            </div>
+        </section>
+        
+        <section class="games">
+            <div class="section-header">
+                <h2>Best Games</h2>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/7L1dwjyH/fortnite.png" alt="Fortnite">
+                    <div class="game-info">
+                        <h3> Fortnite </h3>
+                        <div class="game-details">
+                            <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    356.2MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    8.5
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://saveapp.online/cl/i/34ldjm" class="cta-button">Install Now</a>
+                    </div>
+                </div>
 
-    <nav>
-      <a href="#games">Games</a>
-      <a href="#steam">Steam Accounts</a>
-    </nav>
-  </header>
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/KcT1yfdJ/minecraft.jpg" alt="Minecraft">
+                    <div class="game-info">
+                        <h3>Minecraft</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    980.9MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    9.2
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://checkmyapp.store/cl/i/vejp8d" class="cta-button">Install Now</a>
+                    </div>
+                </div>
 
-  <section class="hero">
-    <h1>Download Popular Games</h1>
-    <p>Choose your favorite game and unlock the download.</p>
-  </section>
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/rwBH78WK/warzone.avif" alt="Mystic Manor">
+                    <div class="game-info">
+                        <h3>Call of duty: Warzone</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    1850.7MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    7.9
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://checkmyapp.store/cl/i/271n4w" class="cta-button">Install Now</a>
+                    </div>
+                </div>
 
-  <section class="games-section" id="games">
-    <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/tT22Ry1V/unnamed.png" alt="Cyberpunk Arena">
+                    <div class="game-info">
+                        <h3>Trivia Crack: Smart Quiz Games</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    1.2GB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    9.5
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://saveapp.online/cl/i/6n91ne" class="cta-button">Install Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <!-- Fortnite -->
-      <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop" alt="Fortnite">
-        <div class="game-content">
-          <h2>Fortnite</h2>
-          <p>Battle royale action game with online multiplayer battles.</p>
-          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/6826-fortnite.html')">Install Now</a>
-        </div>
-      </div>
-
-      <!-- Minecraft -->
-      <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200&auto=format&fit=crop" alt="Minecraft">
-        <div class="game-content">
-          <h2>Minecraft</h2>
-          <p>Build, explore, and survive in an endless block world.</p>
-          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/7361-minecraft-mods.html')">Install Now</a>
-        </div>
-      </div>
-
-      <!-- Call of Duty Warzone -->
-      <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="Warzone">
-        <div class="game-content">
-          <h2>Call of Duty: Warzone</h2>
-          <p>Fast-paced shooter with intense online combat gameplay.</p>
-          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/7181-call-of-duty-warzone-mobile.html')">Install Now</a>
-        </div>
-      </div>
-
-      <!-- Trivia Crack -->
-      <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Trivia Crack">
-        <div class="game-content">
-          <h2>Trivia Crack</h2>
-          <p>Fun quiz game that tests your knowledge in many categories.</p>
-          <a href="#" class="install-btn" onclick="openOffers('https://an1.com/2752-trivia-crack-mod.html')">Install Now</a>
-        </div>
-      </div>
-
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure and Safe</h3>
+                    <p>All of our offers have been vetted to ensure a secure experience.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Exclusive Rewards</h3>
+                    <p>Enjoy exclusive perks and rewards with our offers.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Access</h3>
+                    <p>Start playing immediately with no delays.</p>
+                </div>
+            </div>
+        </section>
     </div>
-
-    <div class="steam-section" id="steam">
-      <h2>Steam Accounts</h2>
-      <div class="games-grid" style="margin-top: 30px;">
-
-        <div class="game-card">
-          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop" alt="Forza Horizon 6">
-          <div class="game-content">
-            <h2>Forza Horizon 6 Free Steam Account</h2>
-            <p>Unlock a free Steam account for Forza Horizon 6 after completing one offer.</p>
-            <a href="#" class="install-btn" onclick="openSteamOffers('https://codes.twzrds.ru/game/k2d6gXKw?lang=en')">Show Data</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Game Download Center - All Rights Reserved
-  </footer>
-
-  <script>
-    let downloadLink = "";
-
-    function openOffers(link) {
-      window.open('https://appsave.online/cl/i/6n91ne', '_blank');
-
-      setTimeout(() => {
-        window.location.href = link;
-      }, 5000);
-    }
-
-    function openSteamOffers(link) {
-      downloadLink = link;
-      document.getElementById('offerModal').style.display = 'flex';
-
-      const offerButtons = document.querySelectorAll('.offer-btn');
-      offerButtons.forEach(button => {
-        button.href = 'https://appsave.online/cl/i/6n91ne';
-      });
-    }
-
-    window.onclick = function(event) {
-      const modal = document.getElementById('offerModal');
-      if (event.target === modal) {
-        modal.style.display = 'none';
-      }
-    }
-  </script>
-
 </body>
 </html>
