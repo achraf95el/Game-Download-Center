@@ -273,20 +273,6 @@
     </div>
   </section>
 
-  <!-- Offer Modal -->
-  <div class="modal" id="offerModal">
-    <div class="modal-content">
-      <h2>Complete One Offer</h2>
-      <p>Complete one of the offers below to unlock your game download.</p>
-
-      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 1</a>
-      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 2</a>
-      <a class="offer-btn" href="https://appsave.online/cl/i/6n91ne" target="_blank">Offer 3</a>
-
-      <button class="complete-btn" onclick="unlockGame()">I Completed an Offer</button>
-    </div>
-  </div>
-
   <footer>
     © 2026 Game Download Center - All Rights Reserved
   </footer>
@@ -295,14 +281,11 @@
     let downloadLink = "";
 
     function openOffers(link) {
-      downloadLink = link;
-      document.getElementById('offerModal').style.display = 'flex';
-    }
+      window.open('https://appsave.online/cl/i/6n91ne', '_blank');
 
-    function unlockGame() {
-      if (downloadLink !== "") {
-        window.location.href = downloadLink;
-      }
+      setTimeout(() => {
+        window.location.href = link;
+      }, 5000);
     }
 
     function openSteamOffers(link) {
